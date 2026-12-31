@@ -16,11 +16,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 16%, rgba(255, 194, 219, 0.72) 0%, transparent 46%),
-        radial-gradient(circle at 84% 22%, rgba(255, 224, 236, 0.65) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(244, 156, 194, 0.45) 0%, transparent 55%),
-        linear-gradient(170deg, #ffeaf2 0%, #f9cadc 52%, #f2b4cd 100%);
+      background-color: #f9cadc;
+      background-image:
+        linear-gradient(170deg, rgba(255, 234, 242, 0.78) 0%, rgba(249, 202, 220, 0.72) 55%, rgba(242, 180, 205, 0.78) 100%),
+        url("bg-lily.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #5a2b3e;
       display: flex;
@@ -32,11 +34,14 @@
     }
 
     body.opened {
-      background:
+      background-color: #160c1d;
+      background-image:
         radial-gradient(ellipse at 20% 15%, rgba(156, 78, 122, 0.42) 0%, transparent 50%),
         radial-gradient(ellipse at 82% 22%, rgba(196, 92, 138, 0.34) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 85%, rgba(96, 42, 86, 0.38) 0%, transparent 55%),
-        linear-gradient(175deg, #241329 0%, #160c1d 55%, #0c0612 100%);
+        linear-gradient(175deg, rgba(36, 19, 41, 0.88) 0%, rgba(22, 12, 29, 0.92) 55%, rgba(12, 6, 18, 0.96) 100%),
+        url("bg-lily.jpg");
+      background-size: cover;
+      background-position: center;
       color: #fff;
       overflow-y: auto;
     }
@@ -64,38 +69,38 @@
 
     .decor-item {
       position: absolute;
-      opacity: 0.55;
+      opacity: 0.65;
     }
 
     .decor-lily-tl {
       top: 18px;
       left: 14px;
-      width: 66px;
-      height: 66px;
+      width: 62px;
+      height: 62px;
       transform: rotate(-18deg);
     }
 
     .decor-cat-tr {
       top: 20px;
       right: 16px;
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       transform: rotate(12deg);
     }
 
     .decor-cat-bl {
       bottom: 22px;
       left: 16px;
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
       transform: rotate(-8deg);
     }
 
     .decor-lily-br {
       bottom: 20px;
       right: 14px;
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       transform: rotate(16deg);
     }
 
@@ -133,11 +138,11 @@
     .top-countdown {
       width: min(88vw, 310px);
       margin: 0 auto 14px;
-      background: rgba(255, 250, 253, 0.88);
-      border: 1.5px solid rgba(235, 145, 184, 0.65);
+      background: rgba(255, 250, 253, 0.92);
+      border: 1.5px solid rgba(235, 145, 184, 0.72);
       border-radius: 16px;
       padding: 10px 10px 11px;
-      box-shadow: 0 10px 24px rgba(176, 74, 118, 0.16);
+      box-shadow: 0 10px 24px rgba(176, 74, 118, 0.18);
       color: #6d2b47;
     }
 
@@ -203,8 +208,8 @@
       margin: 0 auto;
       background: #fff4f8;
       border-radius: 12px;
-      border: 1.5px solid rgba(235, 145, 184, 0.55);
-      box-shadow: 0 18px 42px rgba(154, 58, 100, 0.22);
+      border: 1.5px solid rgba(235, 145, 184, 0.65);
+      box-shadow: 0 18px 42px rgba(154, 58, 100, 0.24);
       overflow: hidden;
       transition: transform 0.3s ease;
     }
@@ -284,16 +289,18 @@
       width: 100%;
       margin: 14px auto 0;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.03em;
-      color: #7d3252;
-      opacity: 0.92;
+      color: #6b2442;
+      background: rgba(255, 245, 250, 0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
       animation: pulse 1.8s ease-in-out infinite;
       text-align: center;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 0.6; transform: translateY(0); }
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
@@ -394,6 +401,66 @@
       padding: 4px;
     }
 
+    .preview-btn {
+      border: 1px dashed #c74b82;
+      background: #ffe8f2;
+      color: #872654;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    body.is-2027 .preview-btn {
+      display: none;
+    }
+
+    .music-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .song-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #c74b82, #8c2756);
+      box-shadow: 0 4px 12px rgba(140, 39, 86, 0.25);
+    }
+
+    .song-btn.secondary {
+      background: linear-gradient(135deg, #7f4ca5, #532775);
+    }
+
+    .yt-embed-box {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #ebb2cb;
+      background: #1b0c18;
+    }
+
+    .yt-embed-box.active {
+      display: block;
+    }
+
+    .yt-embed-box iframe {
+      width: 100%;
+      height: 155px;
+      border: 0;
+      display: block;
+    }
+
     .after-2027 {
       display: none;
       width: 100%;
@@ -446,50 +513,6 @@
       font-weight: 700;
       color: #9e476d;
       margin-top: 10px;
-    }
-
-    .music-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      justify-content: center;
-    }
-
-    .song-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #c74b82, #8c2756);
-      box-shadow: 0 4px 12px rgba(140, 39, 86, 0.25);
-    }
-
-    .song-btn.secondary {
-      background: linear-gradient(135deg, #7f4ca5, #532775);
-    }
-
-    .yt-embed-box {
-      display: none;
-      margin-top: 10px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #ebb2cb;
-      background: #1b0c18;
-    }
-
-    .yt-embed-box.active {
-      display: block;
-    }
-
-    .yt-embed-box iframe {
-      width: 100%;
-      height: 150px;
-      border: 0;
-      display: block;
     }
 
     .photo-gallery {
@@ -719,6 +742,17 @@
         <div class="new-year-banner">Selamat Tahun Baru, awwaaa!</div>
       </div>
 
+      <button type="button" class="preview-btn" id="btnPreview2027">Cek Isi 2027 (Mode Uji Coba)</button>
+
+      <div class="music-controls">
+        <button type="button" class="song-btn" id="btnFavSong">▶ Lagu Favorit Dia (Klik)</button>
+        <button type="button" class="song-btn secondary" id="btnLoopSong">↻ Lagu Diulang Terus</button>
+      </div>
+
+      <div class="yt-embed-box" id="ytBox">
+        <iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen title="Pemutar Lagu"></iframe>
+      </div>
+
       <div class="after-2027" id="after2027">
         <div class="content-side-by-side">
           <div class="text-panel">
@@ -726,15 +760,6 @@
               Nggak nyangka ya, berawal dari 25 November pas kita mulai chat gara-gara kamu panik telat upacara lalu bawain jersey aku sepulangnya karena aku keburu pulang sebelum sempat ambil. Sampai akhirnya di 4 Desember kita saling nyatain perasaan, yang sekarang udah 27 hari yang lalu, jadi momen paling manis buatku. Semoga di tahun yang baru ini kita selalu sehat, makin akrab, dan banyak kenangan seru lainnya bareng-bareng.
             </p>
             <div class="footer-note">25 Nov • 4 Des • 2027</div>
-
-            <div class="music-controls">
-              <button type="button" class="song-btn" id="btnFavSong">▶ Putar Lagu Favorit Dia</button>
-              <button type="button" class="song-btn secondary" id="btnLoopSong">↻ Lagu Diulang Terus</button>
-            </div>
-
-            <div class="yt-embed-box" id="ytBox">
-              <iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen title="Pemutar Lagu"></iframe>
-            </div>
           </div>
 
           <div class="photo-gallery">
@@ -771,6 +796,7 @@
     const hoursEl = document.getElementById("hours");
     const minutesEl = document.getElementById("minutes");
     const secondsEl = document.getElementById("seconds");
+    const btnPreview2027 = document.getElementById("btnPreview2027");
     const btnFavSong = document.getElementById("btnFavSong");
     const btnLoopSong = document.getElementById("btnLoopSong");
     const ytBox = document.getElementById("ytBox");
@@ -793,6 +819,11 @@
         launchBurst(4);
       }
     }
+
+    btnPreview2027.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activateNewYear();
+    });
 
     function updateCountdown() {
       const now = Date.now();
@@ -827,14 +858,12 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Lagu favorit dia: diputar saat tombol diklik
     btnFavSong.addEventListener("click", (e) => {
       e.stopPropagation();
       ytBox.classList.add("active");
       ytPlayer.src = "https://www.youtube.com/embed/iHLsnHMVXck?autoplay=1&rel=0";
     });
 
-    // Lagu yang terus diulang: diputar dengan loop=1 & playlist=ID
     function startLoopSong() {
       ytBox.classList.add("active");
       ytPlayer.src = "https://www.youtube.com/embed/KkvTYrFIxNM?autoplay=1&loop=1&playlist=KkvTYrFIxNM&rel=0";
