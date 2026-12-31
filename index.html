@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Selamat Tahun Baru, awwaa!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1d2240 0%, #0d1021 70%, #070812 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      inset: 0;
+    }
+
+    canvas#fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* --- AMPLOP --- */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      transform: scale(0.85) translateY(-20px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(86vw, 310px);
+      aspect-ratio: 310 / 210;
+      background: #fdf7f2;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:active {
+      transform: scale(0.97);
+    }
+
+    /* Garis lipatan bawah & samping */
+    .env-body {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .env-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f3e6da 50%, transparent 50%);
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+    }
+
+    .env-body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #efe0d2 50%, transparent 50%);
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: #e9d7c6;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+    }
+
+    /* Penutup atas */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: #fff9f4;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(92, 67, 48, 0.14));
+    }
+
+    .envelope-wrapper.opening .env-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Ornamen Bunga Lily di tengah amplop */
+    .lily-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 96px;
+      height: 96px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-wrapper.opening .lily-seal {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.7);
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: #f6e7d8;
+      opacity: 0.9;
+      animation: pulse 1.8s ease-in-out infinite;
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* --- KARTU UCAPAN --- */
+    .card {
+      position: relative;
+      width: min(92vw, 350px);
+      max-height: 90dvh;
+      padding: 22px 20px;
+      border-radius: 20px;
+      background: rgba(255, 250, 244, 0.95);
+      color: #2c2220;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      transform: scale(0.86) translateY(24px);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1.5px solid rgba(226, 189, 134, 0.7);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .card-lily {
+      width: 44px;
+      height: 44px;
+      margin-bottom: -4px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #5c3a2e;
+      letter-spacing: 0.02em;
+    }
+
+    .countdown-box {
+      width: 100%;
+      background: linear-gradient(135deg, #1f2544, #2f335c);
+      color: #fff6e5;
+      border-radius: 14px;
+      padding: 12px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e7c994;
+      margin-bottom: 8px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 7px 2px;
+    }
+
+    .time-val {
+      font-size: clamp(1.1rem, 5vw, 1.45rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: #ffefc8;
+    }
+
+    .time-lbl {
+      font-size: 0.65rem;
+      color: #d6c8b8;
+      margin-top: 2px;
+    }
+
+    .new-year-banner {
+      display: none;
+      font-size: clamp(1.25rem, 6vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffe39b;
+      text-shadow: 0 2px 10px rgba(255, 198, 92, 0.45);
+      padding: 6px 4px;
+    }
+
+    .countdown-box.finished .countdown-label,
+    .countdown-box.finished .timer-grid {
+      display: none;
+    }
+
+    .countdown-box.finished .new-year-banner {
+      display: block;
+    }
+
+    .message {
+      font-size: clamp(0.84rem, 3.6vw, 0.94rem);
+      line-height: 1.55;
+      color: #3d302c;
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #8c6552;
+      margin-top: -2px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <main class="stage">
+    <!-- Amplop Bunga Lily -->
+    <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Buka amplop ucapan">
+      <div class="envelope">
+        <div class="env-flap"></div>
+        <div class="env-body"></div>
+        <div class="env-bottom"></div>
+
+        <!-- Ilustrasi Bunga Lily SVG -->
+        <div class="lily-seal">
+          <svg viewBox="0 0 120 120" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="46" fill="#fffaf5" stroke="#dfbe8a" stroke-width="2.5"/>
+            <!-- Kelopak Lily -->
+            <g transform="translate(60,60)">
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(60)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2" transform="rotate(120)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(180)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2" transform="rotate(240)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(300)"/>
+              <!-- Benang sari -->
+              <line x1="0" y1="0" x2="0" y2="-16" stroke="#c99c3c" stroke-width="1.5"/>
+              <circle cx="0" cy="-17" r="2.2" fill="#d98c2b"/>
+              <line x1="0" y1="0" x2="12" y2="-10" stroke="#c99c3c" stroke-width="1.5"/>
+              <circle cx="13" cy="-11" r="2.2" fill="#d98c2b"/>
+              <line x1="0" y1="0" x2="-12" y2="-10" stroke="#c99c3c" stroke-width="1.5"/>
+              <circle cx="-13" cy="-11" r="2.2" fill="#d98c2b"/>
+              <circle cx="0" cy="0" r="4" fill="#f3d27a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="tap-hint">Sentuh amplopnya buat buka</div>
+    </div>
+
+    <!-- Kartu Ucapan -->
+    <section class="card" id="card" aria-live="polite">
+      <svg class="card-lily" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(60,60)">
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5"/>
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(60)"/>
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5" transform="rotate(120)"/>
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(180)"/>
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5" transform="rotate(240)"/>
+          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(300)"/>
+          <circle cx="0" cy="0" r="5" fill="#f3d27a"/>
+        </g>
+      </svg>
+
+      <h1 class="card-title">Buat awwaa</h1>
+
+      <div class="countdown-box" id="countdownBox">
+        <div class="countdown-label">Menuju 1 Januari 2027</div>
+        <div class="timer-grid">
+          <div class="time-unit">
+            <div class="time-val" id="days">00</div>
+            <div class="time-lbl">Hari</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-val" id="hours">00</div>
+            <div class="time-lbl">Jam</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-val" id="minutes">00</div>
+            <div class="time-lbl">Menit</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-val" id="seconds">00</div>
+            <div class="time-lbl">Detik</div>
+          </div>
+        </div>
+        <div class="new-year-banner">Selamat Tahun Baru, awwaaa!</div>
+      </div>
+
+      <p class="message">
+        Nggak nyangka ya, berawal dari 25 November pas kita mulai chat gara-gara kamu panik telat upacara lalu bawain jersey aku sepulangnya karena aku keburu pulang sebelum sempat ambil. Sampai akhirnya di 4 Desember kita saling nyatain perasaan, yang sekarang udah 27 hari yang lalu, jadi momen paling manis buatku. Semoga di tahun yang baru ini kita selalu sehat, makin akrab, dan banyak kenangan seru lainnya bareng-bareng.
+      </p>
+
+      <div class="footer-note">25 Nov • 4 Des • 2027</div>
+    </section>
+  </main>
+
+  <script>
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const card = document.getElementById("card");
+    const countdownBox = document.getElementById("countdownBox");
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    let isOpened = false;
+    let isNewYear = false;
+
+    // Target 1 Januari 2027 00:00:00 waktu lokal HP
+    const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        if (!isNewYear) {
+          isNewYear = true;
+          countdownBox.classList.add("finished");
+          if (isOpened) {
+            launchBurst(3);
+          }
+        }
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(d);
+      hoursEl.textContent = pad(h);
+      minutesEl.textContent = pad(m);
+      secondsEl.textContent = pad(s);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- Kembang Api Canvas ---
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let cw, ch;
+    let particles = [];
+    let fireworkTimer = null;
+
+    function resize() {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const colors = ["#ffd166", "#ff9ebb", "#fff1c1", "#a0e7e5", "#c8b6ff", "#ffb703"];
+
+    class Particle {
+      constructor(x, y, color, speed, angle) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.012;
+        this.size = Math.random() * 2.2 + 1.4;
+      }
+      update() {
+        this.vx *= 0.96;
+        this.vy = this.vy * 0.96 + 0.045;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createFirework(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = isNewYear ? 52 : 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = Math.random() * (isNewYear ? 5.2 : 3.8) + 1.2;
+        particles.push(new Particle(x, y, color, speed, angle));
+      }
+    }
+
+    function launchBurst(times = 1) {
+      for (let i = 0; i < times; i++) {
+        setTimeout(() => {
+          const x = Math.random() * (cw * 0.8) + cw * 0.1;
+          const y = Math.random() * (ch * 0.45) + ch * 0.1;
+          createFirework(x, y);
+        }, i * 180);
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(13, 16, 33, 0.22)";
+      ctx.fillRect(0, 0, cw, ch);
+
+      particles = particles.filter((p) => p.alpha > 0);
+      for (const p of particles) {
+        p.update();
+        p.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function startFireworksLoop() {
+      if (fireworkTimer) clearInterval(fireworkTimer);
+      launchBurst(isNewYear ? 4 : 2);
+      const loop = () => {
+        if (isOpened) {
+          launchBurst(isNewYear ? 2 : 1);
+        }
+        fireworkTimer = setTimeout(loop, isNewYear ? 650 : 1400);
+      };
+      fireworkTimer = setTimeout(loop, isNewYear ? 650 : 1400);
+    }
+
+    // --- Interaksi Buka Amplop ---
+    function openEnvelope() {
+      if (isOpened) return;
+      isOpened = true;
+      envelopeWrapper.classList.add("opening");
+      setTimeout(() => {
+        envelopeWrapper.classList.add("hidden");
+        card.classList.add("visible");
+        startFireworksLoop();
+      }, 480);
+    }
+
+    envelopeWrapper.addEventListener("click", openEnvelope);
+    envelopeWrapper.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openEnvelope();
+    });
+  </script>
+</body>
+</html>
