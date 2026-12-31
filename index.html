@@ -38,6 +38,7 @@
         radial-gradient(ellipse at 50% 85%, rgba(96, 42, 86, 0.38) 0%, transparent 55%),
         linear-gradient(175deg, #241329 0%, #160c1d 55%, #0c0612 100%);
       color: #fff;
+      overflow-y: auto;
     }
 
     canvas#sky {
@@ -102,11 +103,11 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px 12px;
     }
 
     .envelope-wrapper {
@@ -298,11 +299,9 @@
 
     .card {
       position: relative;
-      width: min(92vw, 350px);
-      max-height: 90dvh;
-      margin: 0 auto;
-      padding: 20px 18px;
-      border-radius: 20px;
+      width: min(94vw, 680px);
+      padding: 20px 16px;
+      border-radius: 22px;
       background: rgba(255, 248, 252, 0.96);
       color: #3d222e;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 182, 214, 0.22);
@@ -310,7 +309,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 12px;
       opacity: 0;
       transform: scale(0.86) translateY(24px);
@@ -325,20 +323,6 @@
       pointer-events: auto;
     }
 
-    .audio-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      border: 1px solid rgba(138, 52, 90, 0.25);
-      background: rgba(255, 232, 242, 0.9);
-      color: #7a2d4e;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
     .card-header-icons {
       display: flex;
       align-items: center;
@@ -347,19 +331,19 @@
     }
 
     .card-lily, .card-cat {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
     }
 
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #782b4c;
-      letter-spacing: 0.02em;
     }
 
     .countdown-box {
       width: 100%;
+      max-width: 360px;
       background: linear-gradient(135deg, #4b1d34, #73294d);
       color: #fff6fa;
       border-radius: 14px;
@@ -403,16 +387,16 @@
 
     .new-year-banner {
       display: none;
-      font-size: clamp(1.22rem, 6vw, 1.62rem);
+      font-size: clamp(1.2rem, 5vw, 1.55rem);
       font-weight: 800;
       line-height: 1.25;
       color: #ffe2ee;
-      text-shadow: 0 2px 10px rgba(255, 155, 198, 0.45);
-      padding: 6px 4px;
+      padding: 4px;
     }
 
     .after-2027 {
       display: none;
+      width: 100%;
     }
 
     body.is-2027 .card .countdown-label,
@@ -428,17 +412,161 @@
       display: block;
     }
 
+    .content-side-by-side {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 14px;
+      align-items: start;
+      text-align: left;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .content-side-by-side {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .text-panel {
+      background: #fff5f9;
+      border: 1px solid #f2bdd4;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
     .message {
-      font-size: clamp(0.82rem, 3.5vw, 0.92rem);
-      line-height: 1.5;
+      font-size: 0.86rem;
+      line-height: 1.55;
       color: #4a2636;
     }
 
     .footer-note {
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #9e476d;
-      margin-top: 6px;
+      margin-top: 10px;
+    }
+
+    .music-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .song-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #c74b82, #8c2756);
+      box-shadow: 0 4px 12px rgba(140, 39, 86, 0.25);
+    }
+
+    .song-btn.secondary {
+      background: linear-gradient(135deg, #7f4ca5, #532775);
+    }
+
+    .yt-embed-box {
+      display: none;
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #ebb2cb;
+      background: #1b0c18;
+    }
+
+    .yt-embed-box.active {
+      display: block;
+    }
+
+    .yt-embed-box iframe {
+      width: 100%;
+      height: 150px;
+      border: 0;
+      display: block;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .floral-frame {
+      position: relative;
+      background: #fff9fc;
+      border: 2px solid #f0a8c7;
+      border-radius: 16px;
+      padding: 8px 8px 24px;
+      box-shadow: 0 8px 18px rgba(154, 58, 100, 0.14);
+    }
+
+    .floral-frame::before {
+      content: "✿ ❀";
+      position: absolute;
+      top: -9px;
+      left: 8px;
+      font-size: 0.72rem;
+      color: #d6588e;
+      background: #fff8fb;
+      padding: 0 5px;
+      border-radius: 999px;
+    }
+
+    .floral-frame::after {
+      content: "❀ ✿";
+      position: absolute;
+      top: -9px;
+      right: 8px;
+      font-size: 0.72rem;
+      color: #e06d9f;
+      background: #fff8fb;
+      padding: 0 5px;
+      border-radius: 999px;
+    }
+
+    .floral-frame img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .photo-cap {
+      position: absolute;
+      bottom: 4px;
+      left: 6px;
+      right: 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #7c2d50;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .floral-frame.featured-game {
+      grid-column: span 2;
+      border-color: #e379a8;
+      background: linear-gradient(180deg, #fff6fa, #ffe6f0);
+      padding-bottom: 28px;
+    }
+
+    .floral-frame.featured-game img {
+      height: 145px;
+    }
+
+    .floral-frame.featured-game .photo-cap {
+      font-size: 0.74rem;
+      color: #6b1d40;
     }
   </style>
 </head>
@@ -545,8 +673,6 @@
     </div>
 
     <section class="card" id="card" aria-live="polite">
-      <button type="button" class="audio-btn" id="audioBtn" aria-label="Atur suara musik">♪ Butterflies</button>
-
       <div class="card-header-icons" aria-hidden="true">
         <svg class="card-lily" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(60,60)">
@@ -594,10 +720,42 @@
       </div>
 
       <div class="after-2027" id="after2027">
-        <p class="message">
-          Nggak nyangka ya, berawal dari 25 November pas kita mulai chat gara-gara kamu panik telat upacara lalu bawain jersey aku sepulangnya karena aku keburu pulang sebelum sempat ambil. Sampai akhirnya di 4 Desember kita saling nyatain perasaan, yang sekarang udah 27 hari yang lalu, jadi momen paling manis buatku. Semoga di tahun yang baru ini kita selalu sehat, makin akrab, dan banyak kenangan seru lainnya bareng-bareng.
-        </p>
-        <div class="footer-note">25 Nov • 4 Des • 2027</div>
+        <div class="content-side-by-side">
+          <div class="text-panel">
+            <p class="message">
+              Nggak nyangka ya, berawal dari 25 November pas kita mulai chat gara-gara kamu panik telat upacara lalu bawain jersey aku sepulangnya karena aku keburu pulang sebelum sempat ambil. Sampai akhirnya di 4 Desember kita saling nyatain perasaan, yang sekarang udah 27 hari yang lalu, jadi momen paling manis buatku. Semoga di tahun yang baru ini kita selalu sehat, makin akrab, dan banyak kenangan seru lainnya bareng-bareng.
+            </p>
+            <div class="footer-note">25 Nov • 4 Des • 2027</div>
+
+            <div class="music-controls">
+              <button type="button" class="song-btn" id="btnFavSong">▶ Putar Lagu Favorit Dia</button>
+              <button type="button" class="song-btn secondary" id="btnLoopSong">↻ Lagu Diulang Terus</button>
+            </div>
+
+            <div class="yt-embed-box" id="ytBox">
+              <iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen title="Pemutar Lagu"></iframe>
+            </div>
+          </div>
+
+          <div class="photo-gallery">
+            <div class="floral-frame">
+              <img src="foto1.jpg" alt="Momen 1" />
+              <div class="photo-cap">Momen 1</div>
+            </div>
+            <div class="floral-frame">
+              <img src="foto2.jpg" alt="Momen 2" />
+              <div class="photo-cap">Momen 2</div>
+            </div>
+            <div class="floral-frame">
+              <img src="foto3.jpg" alt="Momen 3" />
+              <div class="photo-cap">Momen 3</div>
+            </div>
+            <div class="floral-frame featured-game">
+              <img src="foto4.jpg" alt="game pertama yang kita mainin bareng" />
+              <div class="photo-cap">game pertama yang kita mainin bareng</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -613,7 +771,10 @@
     const hoursEl = document.getElementById("hours");
     const minutesEl = document.getElementById("minutes");
     const secondsEl = document.getElementById("seconds");
-    const audioBtn = document.getElementById("audioBtn");
+    const btnFavSong = document.getElementById("btnFavSong");
+    const btnLoopSong = document.getElementById("btnLoopSong");
+    const ytBox = document.getElementById("ytBox");
+    const ytPlayer = document.getElementById("ytPlayer");
 
     let isOpened = false;
     let isNewYear = false;
@@ -666,81 +827,22 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    let audioCtx = null;
-    let musicLoopId = null;
-    let isMuted = false;
-    let musicStarted = false;
-
-    const melodyNotes = [
-      { f: 392.00, d: 0.45 },
-      { f: 440.00, d: 0.45 },
-      { f: 493.88, d: 0.65 },
-      { f: 392.00, d: 0.45 },
-      { f: 329.63, d: 0.70 },
-      { f: 392.00, d: 0.45 },
-      { f: 440.00, d: 0.45 },
-      { f: 392.00, d: 0.80 },
-      { f: 293.66, d: 0.45 },
-      { f: 329.63, d: 0.45 },
-      { f: 392.00, d: 0.65 },
-      { f: 440.00, d: 0.45 },
-      { f: 493.88, d: 0.45 },
-      { f: 587.33, d: 0.55 },
-      { f: 493.88, d: 0.85 }
-    ];
-
-    let noteIdx = 0;
-
-    function playTone(freq, duration) {
-      if (!audioCtx || isMuted) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
-
-    function scheduleNextNote() {
-      if (!musicStarted) return;
-      const current = melodyNotes[noteIdx % melodyNotes.length];
-      playTone(current.f, current.d);
-      noteIdx++;
-      musicLoopId = setTimeout(scheduleNextNote, current.d * 1000 + 80);
-    }
-
-    function startButterfliesMusic() {
-      if (musicStarted) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      musicStarted = true;
-      scheduleNextNote();
-    }
-
-    audioBtn.addEventListener("click", (e) => {
+    // Lagu favorit dia: diputar saat tombol diklik
+    btnFavSong.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (!musicStarted) {
-        startButterfliesMusic();
-        isMuted = false;
-        audioBtn.textContent = "♪ Butterflies";
-        return;
-      }
-      isMuted = !isMuted;
-      audioBtn.textContent = isMuted ? "♪ Mute" : "♪ Butterflies";
+      ytBox.classList.add("active");
+      ytPlayer.src = "https://www.youtube.com/embed/iHLsnHMVXck?autoplay=1&rel=0";
+    });
+
+    // Lagu yang terus diulang: diputar dengan loop=1 & playlist=ID
+    function startLoopSong() {
+      ytBox.classList.add("active");
+      ytPlayer.src = "https://www.youtube.com/embed/KkvTYrFIxNM?autoplay=1&loop=1&playlist=KkvTYrFIxNM&rel=0";
+    }
+
+    btnLoopSong.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startLoopSong();
     });
 
     const canvas = document.getElementById("sky");
@@ -869,12 +971,14 @@
       if (isOpened) return;
       isOpened = true;
       document.body.classList.add("opened");
-      startButterfliesMusic();
       envelopeWrapper.classList.add("opening");
       setTimeout(() => {
         envelopeWrapper.classList.add("hidden");
         card.classList.add("visible");
         startFireworksLoop();
+        if (isNewYear) {
+          startLoopSong();
+        }
       }, 480);
     }
 
