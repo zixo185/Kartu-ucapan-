@@ -17,17 +17,27 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 20% 15%, rgba(92, 68, 148, 0.38) 0%, transparent 50%),
-        radial-gradient(ellipse at 82% 22%, rgba(45, 98, 152, 0.32) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 85%, rgba(120, 62, 108, 0.24) 0%, transparent 55%),
-        linear-gradient(175deg, #161b38 0%, #0d1126 55%, #070914 100%);
+        radial-gradient(circle at 18% 16%, rgba(255, 194, 219, 0.72) 0%, transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(255, 224, 236, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(244, 156, 194, 0.45) 0%, transparent 55%),
+        linear-gradient(170deg, #ffeaf2 0%, #f9cadc 52%, #f2b4cd 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #fff;
+      color: #5a2b3e;
       display: flex;
       align-items: center;
       justify-content: center;
       position: fixed;
       inset: 0;
+      transition: background 0.8s ease;
+    }
+
+    body.opened {
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(156, 78, 122, 0.42) 0%, transparent 50%),
+        radial-gradient(ellipse at 82% 22%, rgba(196, 92, 138, 0.34) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 85%, rgba(96, 42, 86, 0.38) 0%, transparent 55%),
+        linear-gradient(175deg, #241329 0%, #160c1d 55%, #0c0612 100%);
+      color: #fff;
     }
 
     canvas#sky {
@@ -37,6 +47,55 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
+    }
+
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    body.opened .bg-decor {
+      opacity: 0.25;
+    }
+
+    .decor-item {
+      position: absolute;
+      opacity: 0.55;
+    }
+
+    .decor-lily-tl {
+      top: 18px;
+      left: 14px;
+      width: 66px;
+      height: 66px;
+      transform: rotate(-18deg);
+    }
+
+    .decor-cat-tr {
+      top: 20px;
+      right: 16px;
+      width: 68px;
+      height: 68px;
+      transform: rotate(12deg);
+    }
+
+    .decor-cat-bl {
+      bottom: 22px;
+      left: 16px;
+      width: 72px;
+      height: 72px;
+      transform: rotate(-8deg);
+    }
+
+    .decor-lily-br {
+      bottom: 20px;
+      right: 14px;
+      width: 68px;
+      height: 68px;
+      transform: rotate(16deg);
     }
 
     .stage {
@@ -50,12 +109,15 @@
       padding: 14px;
     }
 
-    /* --- AMPLOP --- */
     .envelope-wrapper {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
       cursor: pointer;
       transition: transform 0.6s ease, opacity 0.6s ease;
     }
@@ -67,13 +129,81 @@
       position: absolute;
     }
 
+    .top-countdown {
+      width: min(88vw, 310px);
+      margin: 0 auto 14px;
+      background: rgba(255, 250, 253, 0.88);
+      border: 1.5px solid rgba(235, 145, 184, 0.65);
+      border-radius: 16px;
+      padding: 10px 10px 11px;
+      box-shadow: 0 10px 24px rgba(176, 74, 118, 0.16);
+      color: #6d2b47;
+    }
+
+    .top-countdown-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a6436e;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .top-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .top-time-unit {
+      background: #ffe3ee;
+      border-radius: 9px;
+      padding: 5px 2px;
+      text-align: center;
+    }
+
+    .top-time-val {
+      font-size: clamp(0.98rem, 4.4vw, 1.22rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: #692442;
+    }
+
+    .top-time-lbl {
+      font-size: 0.6rem;
+      color: #964568;
+      margin-top: 2px;
+    }
+
+    .top-new-year {
+      display: none;
+      font-size: clamp(1rem, 4.8vw, 1.28rem);
+      font-weight: 800;
+      color: #8f2454;
+      padding: 4px 2px;
+      text-align: center;
+    }
+
+    body.is-2027 .top-countdown-label,
+    body.is-2027 .top-timer-grid {
+      display: none;
+    }
+
+    body.is-2027 .top-new-year {
+      display: block;
+    }
+
     .envelope {
       position: relative;
       width: min(86vw, 310px);
-      aspect-ratio: 310 / 210;
-      background: #fdf7f2;
-      border-radius: 10px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 35px rgba(173, 148, 255, 0.14);
+      aspect-ratio: 310 / 205;
+      margin: 0 auto;
+      background: #fff4f8;
+      border-radius: 12px;
+      border: 1.5px solid rgba(235, 145, 184, 0.55);
+      box-shadow: 0 18px 42px rgba(154, 58, 100, 0.22);
       overflow: hidden;
       transition: transform 0.3s ease;
     }
@@ -92,7 +222,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #f3e6da 50%, transparent 50%);
+      background: linear-gradient(135deg, #fbd7e6 50%, transparent 50%);
       clip-path: polygon(0 0, 50% 54%, 0 100%);
     }
 
@@ -100,14 +230,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, #efe0d2 50%, transparent 50%);
+      background: linear-gradient(225deg, #f6c8dc 50%, transparent 50%);
       clip-path: polygon(100% 0, 50% 54%, 100% 100%);
     }
 
     .env-bottom {
       position: absolute;
       inset: 0;
-      background: #e9d7c6;
+      background: #f2b7d0;
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
       z-index: 3;
     }
@@ -118,12 +248,12 @@
       left: 0;
       width: 100%;
       height: 58%;
-      background: #fff9f4;
+      background: #fff8fb;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 4;
-      filter: drop-shadow(0 4px 6px rgba(92, 67, 48, 0.14));
+      filter: drop-shadow(0 4px 6px rgba(145, 58, 96, 0.14));
     }
 
     .envelope-wrapper.opening .env-flap {
@@ -150,30 +280,32 @@
     }
 
     .tap-hint {
-      margin-top: 18px;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
-      color: #f6e7d8;
-      opacity: 0.9;
+      width: 100%;
+      margin: 14px auto 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #7d3252;
+      opacity: 0.92;
       animation: pulse 1.8s ease-in-out infinite;
       text-align: center;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      0%, 100% { opacity: 0.6; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
-    /* --- KARTU UCAPAN --- */
     .card {
       position: relative;
       width: min(92vw, 350px);
       max-height: 90dvh;
+      margin: 0 auto;
       padding: 20px 18px;
       border-radius: 20px;
-      background: rgba(255, 250, 244, 0.95);
-      color: #2c2220;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 214, 130, 0.14);
+      background: rgba(255, 248, 252, 0.96);
+      color: #3d222e;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 182, 214, 0.22);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -184,7 +316,7 @@
       transform: scale(0.86) translateY(24px);
       pointer-events: none;
       transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      border: 1.5px solid rgba(226, 189, 134, 0.75);
+      border: 1.5px solid rgba(240, 164, 198, 0.8);
     }
 
     .card.visible {
@@ -197,9 +329,9 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      border: 1px solid rgba(92, 58, 46, 0.2);
-      background: rgba(255, 255, 255, 0.75);
-      color: #5c3a2e;
+      border: 1px solid rgba(138, 52, 90, 0.25);
+      background: rgba(255, 232, 242, 0.9);
+      color: #7a2d4e;
       font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 9px;
@@ -207,33 +339,39 @@
       cursor: pointer;
     }
 
-    .card-lily {
-      width: 42px;
-      height: 42px;
-      margin-bottom: -2px;
+    .card-header-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .card-lily, .card-cat {
+      width: 38px;
+      height: 38px;
     }
 
     .card-title {
       font-size: 1.12rem;
       font-weight: 700;
-      color: #5c3a2e;
+      color: #782b4c;
       letter-spacing: 0.02em;
     }
 
     .countdown-box {
       width: 100%;
-      background: linear-gradient(135deg, #1e2547, #2e3361);
-      color: #fff6e5;
+      background: linear-gradient(135deg, #4b1d34, #73294d);
+      color: #fff6fa;
       border-radius: 14px;
       padding: 12px 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .countdown-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #e7c994;
+      color: #ffc8e0;
       margin-bottom: 8px;
     }
 
@@ -244,7 +382,7 @@
     }
 
     .time-unit {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 10px;
       padding: 7px 2px;
     }
@@ -254,12 +392,12 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
-      color: #ffefc8;
+      color: #fff0f6;
     }
 
     .time-lbl {
       font-size: 0.65rem;
-      color: #d6c8b8;
+      color: #f3c6da;
       margin-top: 2px;
     }
 
@@ -268,22 +406,21 @@
       font-size: clamp(1.22rem, 6vw, 1.62rem);
       font-weight: 800;
       line-height: 1.25;
-      color: #ffe39b;
-      text-shadow: 0 2px 10px rgba(255, 198, 92, 0.45);
+      color: #ffe2ee;
+      text-shadow: 0 2px 10px rgba(255, 155, 198, 0.45);
       padding: 6px 4px;
     }
 
-    /* Tulisan disembunyikan sebelum 2027 datang */
     .after-2027 {
       display: none;
     }
 
-    body.is-2027 .countdown-box .countdown-label,
-    body.is-2027 .countdown-box .timer-grid {
+    body.is-2027 .card .countdown-label,
+    body.is-2027 .card .timer-grid {
       display: none;
     }
 
-    body.is-2027 .countdown-box .new-year-banner {
+    body.is-2027 .card .new-year-banner {
       display: block;
     }
 
@@ -294,13 +431,13 @@
     .message {
       font-size: clamp(0.82rem, 3.5vw, 0.92rem);
       line-height: 1.5;
-      color: #3d302c;
+      color: #4a2636;
     }
 
     .footer-note {
       font-size: 0.76rem;
       font-weight: 600;
-      color: #8c6552;
+      color: #9e476d;
       margin-top: 6px;
     }
   </style>
@@ -308,25 +445,91 @@
 <body>
   <canvas id="sky"></canvas>
 
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="decor-item decor-lily-tl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(60,60)">
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ff9ec4" stroke="#d46a96" stroke-width="1.5"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffd6e6" stroke="#d46a96" stroke-width="1.5" transform="rotate(60)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ff9ec4" stroke="#d46a96" stroke-width="1.5" transform="rotate(120)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffd6e6" stroke="#d46a96" stroke-width="1.5" transform="rotate(180)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ff9ec4" stroke="#d46a96" stroke-width="1.5" transform="rotate(240)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffd6e6" stroke="#d46a96" stroke-width="1.5" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="5" fill="#ffe082"/>
+      </g>
+    </svg>
+
+    <svg class="decor-item decor-cat-tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24,42 L18,16 L42,30 Q50,27 58,30 L82,16 L76,42 Q85,54 80,68 Q73,82 50,82 Q27,82 20,68 Q15,54 24,42 Z" fill="#fff5f8" stroke="#d9759f" stroke-width="2.5"/>
+      <polygon points="24,38 21,22 36,31" fill="#ffb8d4"/>
+      <polygon points="76,38 79,22 64,31" fill="#ffb8d4"/>
+      <circle cx="38" cy="54" r="3.5" fill="#6d2b47"/>
+      <circle cx="62" cy="54" r="3.5" fill="#6d2b47"/>
+      <polygon points="47,60 53,60 50,64" fill="#e86c9e"/>
+      <path d="M43,67 Q50,72 57,67" fill="none" stroke="#6d2b47" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="decor-item decor-cat-bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26,45 L20,20 L43,33 Q50,30 57,33 L80,20 L74,45 Q83,56 78,70 Q71,83 50,83 Q29,83 22,70 Q17,56 26,45 Z" fill="#ffe3ee" stroke="#cf6793" stroke-width="2.5"/>
+      <circle cx="39" cy="56" r="3.2" fill="#6d2b47"/>
+      <circle cx="61" cy="56" r="3.2" fill="#6d2b47"/>
+      <circle cx="32" cy="62" r="4" fill="#ff9ec4" opacity="0.7"/>
+      <circle cx="68" cy="62" r="4" fill="#ff9ec4" opacity="0.7"/>
+      <polygon points="47,62 53,62 50,66" fill="#e05c92"/>
+    </svg>
+
+    <svg class="decor-item decor-lily-br" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(60,60)">
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffb3d1" stroke="#d46a96" stroke-width="1.5"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe2ed" stroke="#d46a96" stroke-width="1.5" transform="rotate(60)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffb3d1" stroke="#d46a96" stroke-width="1.5" transform="rotate(120)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe2ed" stroke="#d46a96" stroke-width="1.5" transform="rotate(180)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffb3d1" stroke="#d46a96" stroke-width="1.5" transform="rotate(240)"/>
+        <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe2ed" stroke="#d46a96" stroke-width="1.5" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="5" fill="#ffe082"/>
+      </g>
+    </svg>
+  </div>
+
   <main class="stage">
-    <!-- Amplop Bunga Lily -->
     <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Buka amplop ucapan">
+      <div class="top-countdown">
+        <div class="top-countdown-label">Menuju 1 Januari 2027</div>
+        <div class="top-timer-grid">
+          <div class="top-time-unit">
+            <div class="top-time-val" id="topDays">00</div>
+            <div class="top-time-lbl">Hari</div>
+          </div>
+          <div class="top-time-unit">
+            <div class="top-time-val" id="topHours">00</div>
+            <div class="top-time-lbl">Jam</div>
+          </div>
+          <div class="top-time-unit">
+            <div class="top-time-val" id="topMinutes">00</div>
+            <div class="top-time-lbl">Menit</div>
+          </div>
+          <div class="top-time-unit">
+            <div class="top-time-val" id="topSeconds">00</div>
+            <div class="top-time-lbl">Detik</div>
+          </div>
+        </div>
+        <div class="top-new-year">Selamat Tahun Baru, awwaaa!</div>
+      </div>
+
       <div class="envelope">
         <div class="env-flap"></div>
         <div class="env-body"></div>
         <div class="env-bottom"></div>
 
-        <!-- Ilustrasi Bunga Lily SVG -->
         <div class="lily-seal">
           <svg viewBox="0 0 120 120" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="46" fill="#fffaf5" stroke="#dfbe8a" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="46" fill="#fff8fb" stroke="#e394b6" stroke-width="2.5"/>
             <g transform="translate(60,60)">
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2"/>
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(60)"/>
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2" transform="rotate(120)"/>
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(180)"/>
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.2" transform="rotate(240)"/>
-              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.2" transform="rotate(300)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.2"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.2" transform="rotate(60)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.2" transform="rotate(120)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.2" transform="rotate(180)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.2" transform="rotate(240)"/>
+              <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.2" transform="rotate(300)"/>
               <line x1="0" y1="0" x2="0" y2="-16" stroke="#c99c3c" stroke-width="1.5"/>
               <circle cx="0" cy="-17" r="2.2" fill="#d98c2b"/>
               <line x1="0" y1="0" x2="12" y2="-10" stroke="#c99c3c" stroke-width="1.5"/>
@@ -341,21 +544,29 @@
       <div class="tap-hint">Sentuh amplopnya buat buka</div>
     </div>
 
-    <!-- Kartu Ucapan -->
     <section class="card" id="card" aria-live="polite">
       <button type="button" class="audio-btn" id="audioBtn" aria-label="Atur suara musik">♪ Butterflies</button>
 
-      <svg class="card-lily" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(60,60)">
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5"/>
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(60)"/>
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5" transform="rotate(120)"/>
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(180)"/>
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f7d6e0" stroke="#c98da0" stroke-width="1.5" transform="rotate(240)"/>
-          <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#fdeef2" stroke="#c98da0" stroke-width="1.5" transform="rotate(300)"/>
-          <circle cx="0" cy="0" r="5" fill="#f3d27a"/>
-        </g>
-      </svg>
+      <div class="card-header-icons" aria-hidden="true">
+        <svg class="card-lily" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.5"/>
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.5" transform="rotate(60)"/>
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.5" transform="rotate(120)"/>
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.5" transform="rotate(180)"/>
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#f9bfd6" stroke="#c96f95" stroke-width="1.5" transform="rotate(240)"/>
+            <path d="M0,-6 C-12,-24 -8,-40 0,-42 C8,-40 12,-24 0,-6 Z" fill="#ffe6f0" stroke="#c96f95" stroke-width="1.5" transform="rotate(300)"/>
+            <circle cx="0" cy="0" r="5" fill="#f3d27a"/>
+          </g>
+        </svg>
+
+        <svg class="card-cat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24,42 L18,16 L42,30 Q50,27 58,30 L82,16 L76,42 Q85,54 80,68 Q73,82 50,82 Q27,82 20,68 Q15,54 24,42 Z" fill="#ffe3ee" stroke="#c96f95" stroke-width="2.5"/>
+          <circle cx="38" cy="54" r="3.2" fill="#692442"/>
+          <circle cx="62" cy="54" r="3.2" fill="#692442"/>
+          <polygon points="47,60 53,60 50,64" fill="#e05c92"/>
+        </svg>
+      </div>
 
       <h1 class="card-title">Buat awwaa</h1>
 
@@ -394,6 +605,10 @@
   <script>
     const envelopeWrapper = document.getElementById("envelopeWrapper");
     const card = document.getElementById("card");
+    const topDaysEl = document.getElementById("topDays");
+    const topHoursEl = document.getElementById("topHours");
+    const topMinutesEl = document.getElementById("topMinutes");
+    const topSecondsEl = document.getElementById("topSeconds");
     const daysEl = document.getElementById("days");
     const hoursEl = document.getElementById("hours");
     const minutesEl = document.getElementById("minutes");
@@ -403,7 +618,6 @@
     let isOpened = false;
     let isNewYear = false;
 
-    // Target 1 Januari 2027 00:00:00 waktu lokal HP
     const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
     function pad(n) {
@@ -433,38 +647,46 @@
       const m = Math.floor((diff / (1000 * 60)) % 60);
       const s = Math.floor((diff / 1000) % 60);
 
-      daysEl.textContent = pad(d);
-      hoursEl.textContent = pad(h);
-      minutesEl.textContent = pad(m);
-      secondsEl.textContent = pad(s);
+      const dStr = pad(d);
+      const hStr = pad(h);
+      const mStr = pad(m);
+      const sStr = pad(s);
+
+      topDaysEl.textContent = dStr;
+      topHoursEl.textContent = hStr;
+      topMinutesEl.textContent = mStr;
+      topSecondsEl.textContent = sStr;
+
+      daysEl.textContent = dStr;
+      hoursEl.textContent = hStr;
+      minutesEl.textContent = mStr;
+      secondsEl.textContent = sStr;
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // --- Melodi "Butterflies" (Web Audio API Synthesizer) ---
     let audioCtx = null;
     let musicLoopId = null;
     let isMuted = false;
     let musicStarted = false;
 
-    // Pola melodi lembut bertempo lambat (frekuensi Hz dan durasi ketukan)
     const melodyNotes = [
-      { f: 392.00, d: 0.45 }, // G4
-      { f: 440.00, d: 0.45 }, // A4
-      { f: 493.88, d: 0.65 }, // B4
-      { f: 392.00, d: 0.45 }, // G4
-      { f: 329.63, d: 0.70 }, // E4
-      { f: 392.00, d: 0.45 }, // G4
-      { f: 440.00, d: 0.45 }, // A4
-      { f: 392.00, d: 0.80 }, // G4
-      { f: 293.66, d: 0.45 }, // D4
-      { f: 329.63, d: 0.45 }, // E4
-      { f: 392.00, d: 0.65 }, // G4
-      { f: 440.00, d: 0.45 }, // A4
-      { f: 493.88, d: 0.45 }, // B4
-      { f: 587.33, d: 0.55 }, // D5
-      { f: 493.88, d: 0.85 }  // B4
+      { f: 392.00, d: 0.45 },
+      { f: 440.00, d: 0.45 },
+      { f: 493.88, d: 0.65 },
+      { f: 392.00, d: 0.45 },
+      { f: 329.63, d: 0.70 },
+      { f: 392.00, d: 0.45 },
+      { f: 440.00, d: 0.45 },
+      { f: 392.00, d: 0.80 },
+      { f: 293.66, d: 0.45 },
+      { f: 329.63, d: 0.45 },
+      { f: 392.00, d: 0.65 },
+      { f: 440.00, d: 0.45 },
+      { f: 493.88, d: 0.45 },
+      { f: 587.33, d: 0.55 },
+      { f: 493.88, d: 0.85 }
     ];
 
     let noteIdx = 0;
@@ -521,7 +743,6 @@
       audioBtn.textContent = isMuted ? "♪ Mute" : "♪ Butterflies";
     });
 
-    // --- Latar Bintang & Kembang Api ---
     const canvas = document.getElementById("sky");
     const ctx = canvas.getContext("2d");
     let cw, ch;
@@ -530,7 +751,7 @@
     let fireworkTimer = null;
 
     function initStars() {
-      const count = Math.min(95, Math.floor((cw * ch) / 7500));
+      const count = Math.min(85, Math.floor((cw * ch) / 8000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * cw,
         y: Math.random() * ch,
@@ -548,7 +769,7 @@
     window.addEventListener("resize", resize);
     resize();
 
-    const colors = ["#ffd166", "#ff9ebb", "#fff1c1", "#a0e7e5", "#c8b6ff", "#ffb703"];
+    const colors = ["#ffd166", "#ff9ebb", "#fff1c1", "#ffc2e2", "#e2b6ff", "#ffb703"];
 
     class Particle {
       constructor(x, y, color, speed, angle) {
@@ -605,7 +826,7 @@
         const opacity = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
         ctx.save();
         ctx.globalAlpha = opacity;
-        ctx.fillStyle = "#fff6dc";
+        ctx.fillStyle = isOpened ? "#ffe8f2" : "#fff7fb";
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -614,8 +835,12 @@
     }
 
     function animate() {
-      ctx.fillStyle = "rgba(11, 15, 34, 0.22)";
-      ctx.fillRect(0, 0, cw, ch);
+      if (isOpened) {
+        ctx.fillStyle = "rgba(18, 9, 26, 0.22)";
+        ctx.fillRect(0, 0, cw, ch);
+      } else {
+        ctx.clearRect(0, 0, cw, ch);
+      }
 
       drawStars();
 
@@ -640,10 +865,10 @@
       fireworkTimer = setTimeout(loop, isNewYear ? 620 : 1350);
     }
 
-    // --- Interaksi Buka Amplop ---
     function openEnvelope() {
       if (isOpened) return;
       isOpened = true;
+      document.body.classList.add("opened");
       startButterfliesMusic();
       envelopeWrapper.classList.add("opening");
       setTimeout(() => {
@@ -654,4 +879,9 @@
     }
 
     envelopeWrapper.addEventListener("click", openEnvelope);
-    envelo
+    envelopeWrapper.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openEnvelope();
+    });
+  </script>
+</body>
+</html>
